@@ -453,10 +453,7 @@ function renderResults() {
           <span class="result-value">${numberText(r.capacity - r.current)}T</span>
         </div>
 
-        <div class="result-line">
-          <span>目標庫存</span>
-          <span class="result-value">${numberText(r.target)}T</span>
-        </div>
+        
 
         <div class="result-line">
           <span>明日預估耗用</span>
@@ -473,10 +470,7 @@ function renderResults() {
           <span class="status status-${r.tomorrowStatus.color}">${r.tomorrowStatus.text}</span>
         </div>
 
-        <div class="result-line">
-          <span>明日預估剩餘空間</span>
-          <span class="result-value">${numberText(r.capacity - r.tomorrow)}T</span>
-        </div>
+       
       </article>
     `;
   }).join("");
