@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#343A40">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="原料庫存叫貨">
+  <title>原料庫存叫貨</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>原料庫存叫貨</h1>
+    <button class="icon-button" id="settingsButton" aria-label="設定">⚙</button>
+  </header>
+
+  <main id="homePage">
+    <p class="page-note">輸入料位繩長與明日預估耗用量，再按全部計算。</p>
+
+    <section id="materials"></section>
+
+    <div class="action-buttons">
+      <button class="primary-button" id="calculateButton">全部計算</button>
+      <button class="secondary-button" id="clearButton">清空全部</button>
+    </div>
+
+    <section id="results">
+      <h2>計算結果</h2>
+      <p class="empty-message">尚未計算</p>
+    </section>
+  </main>
+
+  <main id="settingsPage" hidden>
+    <div class="settings-heading">
+      <button class="back-button" id="backButton">← 返回</button>
+      <h2>設定</h2>
+    </div>
+    <section id="settingsContent"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

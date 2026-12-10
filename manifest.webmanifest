@@ -1,0 +1,26 @@
+
+{
+  "id": "./",
+  "name": "原料庫存叫貨",
+  "short_name": "原料叫貨",
+  "description": "工廠原料庫存與叫貨管理",
+  "lang": "zh-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f3f5",
+  "theme_color": "#343a40",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
