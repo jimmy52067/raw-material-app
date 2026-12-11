@@ -281,6 +281,7 @@ function calculateOne(m) {
   const current = calculateInventory(silo, Number(input.rope));
   const tomorrow = current - Number(input.usage);
   const order = Math.ceil(Math.max(0, target - tomorrow));
+  const orderWithoutTarget = Math.ceil(Math.max(0, -tomorrow));
 
   results[m.id] = {
     current,
@@ -288,6 +289,7 @@ function calculateOne(m) {
     capacity,
     target,
     order,
+    orderWithoutTarget,
     currentStatus: getCurrentStatus(current, capacity),
     tomorrowStatus: getTomorrowStatus(tomorrow)
   };
@@ -421,22 +423,36 @@ function renderResults() {
         <h3 class="material-title">${m.name}</h3>
 
         <div class="result-order">
-          <div class="result-order-label">
-            ${r.order > 0 ? "需要叫貨" : "不用叫貨"}
-          </div>
-          <div class="result-order-value">
-            ${numberText(r.order)}T
-          </div>
-          <label for="order-${m.id}">手動修改叫貨量（T）</label>
-          <input
-            id="order-${m.id}"
-            type="number"
-            inputmode="numeric"
-            min="0"
-            step="1"
-            value="${r.order}"
-          >
-        </div>
+  <div class="order-comparison">
+    <div class="order-option">
+      <div class="result-order-label">
+        ${r.order > 0 ? "需要叫貨" : "不用叫貨"}
+      </div>
+      <div class="result-order-value">
+        ${numberText(r.order)}T
+      </div>
+      <div class="order-option-note">含目標庫存</div>
+    </div>
+
+    <div class="order-option">
+      <div class="result-order-label">不加目標庫存</div>
+      <div class="result-order-value">
+        ${numberText(r.orderWithoutTarget)}T
+      </div>
+      <div class="order-option-note">只補足短缺</div>
+    </div>
+  </div>
+
+  <label for="order-${m.id}">手動修改叫貨量（T）</label>
+  <input
+    id="order-${m.id}"
+    type="number"
+    inputmode="numeric"
+    min="0"
+    step="1"
+    value="${r.order}"
+  >
+</div>
 
         <div class="result-line">
           <span>目前庫存</span>
