@@ -1,11 +1,12 @@
 
-const CACHE_NAME = "raw-material-app-v4";
+const CACHE_NAME = "raw-material-app-v5";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
+  "./auth.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png"

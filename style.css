@@ -383,3 +383,63 @@ main {
 .settings-heading {
   padding-top: calc(20px + env(safe-area-inset-top));
 }
+/* 密碼登入畫面 */
+#lockScreen:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #343A40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.lock-box {
+  width: 100%;
+  max-width: 360px;
+  background: white;
+  border-radius: 16px;
+  padding: 28px 22px;
+  box-sizing: border-box;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+
+.lock-box h2 {
+  margin: 0 0 12px;
+  color: #343A40;
+}
+
+.lock-box p {
+  color: #666;
+  margin-bottom: 18px;
+}
+
+.lock-box input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 5px;
+}
+
+.lock-box button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+#lockError {
+  color: #d93025;
+  font-size: 14px;
+  min-height: 20px;
+}

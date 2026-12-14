@@ -41,7 +41,66 @@
     </div>
     <section id="settingsContent"></section>
   </main>
+  <!-- 密碼登入畫面 -->
+  <main id="lockScreen">
+    <div class="lock-box">
+      <h2 id="lockTitle">原料庫存叫貨</h2>
+      <p id="lockMessage">請輸入 4 位數登入密碼</p>
 
+      <input
+        id="pinInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        pattern="[0-9]*"
+        placeholder="請輸入 4 位數密碼"
+      >
+      <input
+  id="pinConfirmInput"
+  type="password"
+  inputmode="numeric"
+  maxlength="4"
+  pattern="[0-9]*"
+  placeholder="再次輸入 4 位數密碼"
+  hidden
+>
+
+<input
+  id="rescueConfirmInput"
+  type="password"
+  inputmode="numeric"
+  maxlength="6"
+  pattern="[0-9]*"
+  placeholder="再次輸入 6 位數救援密碼"
+  hidden
+>
+
+      <input
+        id="rescueInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="6"
+        pattern="[0-9]*"
+        placeholder="請輸入 6 位數救援密碼"
+        hidden
+      >
+
+      <p id="lockError"></p>
+
+      <button id="lockSubmit" class="primary-button">
+        確認
+      </button>
+
+      <button id="forgotPinButton" class="secondary-button">
+        忘記密碼
+      </button>
+
+      <button id="backToLoginButton" class="secondary-button" hidden>
+        返回登入
+      </button>
+    </div>
+  </main>
   <script src="app.js?v=3"></script>
+  <script src="auth.js?v=1"></script>
 </body>
 </html>
