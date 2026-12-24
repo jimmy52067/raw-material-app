@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "raw-material-app-v5";
+const CACHE_NAME = "raw-material-app-v6";
 
 const FILES_TO_CACHE = [
   "./",
