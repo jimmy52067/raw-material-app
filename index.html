@@ -21,6 +21,12 @@
   <main id="homePage">
     <p class="page-note">輸入料位繩長與明日預估耗用量，再按全部計算。</p>
 
+    <div class="action-buttons">
+      <button class="primary-button" id="gravelPageButton">
+        砂石庫存
+      </button>
+    </div>
+
     <section id="materials"></section>
 
     <div class="action-buttons">
@@ -41,6 +47,17 @@
     </div>
     <section id="settingsContent"></section>
   </main>
+
+   <!-- 砂石庫存頁面 -->
+  <main id="gravelPage" hidden>
+    <div class="settings-heading">
+      <button class="back-button" id="gravelBackButton">← 返回</button>
+      <h2>砂石庫存</h2>
+    </div>
+
+    <section id="gravelContent"></section>
+  </main>
+  
   <!-- 密碼登入畫面 -->
   <main id="lockScreen">
     <div class="lock-box">

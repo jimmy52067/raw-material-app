@@ -755,6 +755,203 @@ document.getElementById("clearButton").addEventListener("click", clearAll);
 document.getElementById("settingsButton").addEventListener("click", showSettings);
 document.getElementById("backButton").addEventListener("click", showHome);
 
+// 六種砂石基本資料
+const gravelMaterials = [
+  {
+    id: "localCoarseSand",
+    name: "本地粗砂",
+    bodyVolume: 223.02,
+    bodyGrids: 6.6,
+    perGrid: 33.79,
+    bottomVolume: 72,
+    density: 1.65
+  },
+  {
+    id: "fineSand",
+    name: "細砂",
+    bodyVolume: 149.20,
+    bodyGrids: 12.8,
+    perGrid: 11.66,
+    bottomVolume: 10.5,
+    density: 1.50
+  },
+  {
+    id: "ruiguangCoarseSand",
+    name: "瑞光粗砂",
+    bodyVolume: 223.02,
+    bodyGrids: 8.5,
+    perGrid: 26.24,
+    bottomVolume: 72,
+    density: 1.65
+  },
+  {
+    id: "localOneCmStone",
+    name: "本地一公分石",
+    bodyVolume: 226.80,
+    bodyGrids: 6.6,
+    perGrid: 34.36,
+    bottomVolume: 54,
+    density: 1.50
+  },
+  {
+    id: "ruiguangOneCmStone",
+    name: "瑞光一公分石",
+    bodyVolume: 223.08,
+    bodyGrids: 7.2,
+    perGrid: 31.50,
+    bottomVolume: 54,
+    density: 1.50
+  },
+  {
+    id: "localTwoCmStone",
+    name: "本地二公分石",
+    bodyVolume: 223.08,
+    bodyGrids: 5.2,
+    perGrid: 42.90,
+    bottomVolume: 36.23,
+    density: 1.50
+  }
+];
+// 砂石庫存頁面內容
+function renderGravel() {
+  const container = document.getElementById("gravelContent");
+
+  container.innerHTML = gravelMaterials.map(m => `
+    <article class="material-card">
+      <h3 class="material-title">${m.name}</h3>
+
+      <div class="field">
+        <label for="gravel-grid-${m.id}">儲槽測量格數</label>
+        <div class="input-wrap">
+          <input
+            id="gravel-grid-${m.id}"
+            type="number"
+            inputmode="decimal"
+            step="0.1"
+            min="0"
+            placeholder="請輸入格數"
+          >
+        </div>
+      </div>
+
+      <h4>堆置場（最多三堆）</h4>
+
+      ${[1, 2, 3].map(i => `
+        <div class="gravel-pile">
+          <h4>第 ${i} 堆</h4>
+
+          <div class="field">
+            <label for="gravel-length-${m.id}-${i}">長（m）</label>
+            <input
+              id="gravel-length-${m.id}-${i}"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="請輸入長度"
+            >
+          </div>
+
+          <div class="field">
+            <label for="gravel-width-${m.id}-${i}">寬（m）</label>
+            <input
+              id="gravel-width-${m.id}-${i}"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="請輸入寬度"
+            >
+          </div>
+
+          <div class="field">
+            <label for="gravel-height-${m.id}-${i}">高（m）</label>
+            <input
+              id="gravel-height-${m.id}-${i}"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="請輸入高度"
+            >
+          </div>
+        </div>
+      `).join("")}
+    </article>
+  `).join("");
+
+  container.innerHTML += `
+    <div class="action-buttons">
+      <button class="primary-button" id="calculateGravelButton">
+        計算砂石庫存
+      </button>
+    </div>
+
+    <section id="gravelResults"></section>
+  `;
+    document.getElementById("calculateGravelButton").addEventListener("click", calculateGravel);
+}
+// 砂石庫存頁面切換
+// 計算六種砂石庫存
+function calculateGravel() {
+  const container = document.getElementById("gravelResults");
+
+  container.innerHTML = gravelMaterials.map(m => {
+    const gridInput = document.getElementById(`gravel-grid-${m.id}`);
+    const grid = Number(gridInput.value);
+
+    if (gridInput.value === "" || grid < 0 || grid > m.bodyGrids) {
+      return `
+        <article class="material-card">
+          <h3>${m.name}</h3>
+          <p>請輸入正確的儲槽測量格數（0～${m.bodyGrids}）</p>
+        </article>
+      `;
+    }
+
+    const siloVolume =
+      m.bottomVolume + (m.bodyGrids - grid) * m.perGrid;
+
+    let pileVolume = 0;
+
+    for (let i = 1; i <= 3; i++) {
+      const length = Number(document.getElementById(`gravel-length-${m.id}-${i}`).value);
+      const width = Number(document.getElementById(`gravel-width-${m.id}-${i}`).value);
+      const height = Number(document.getElementById(`gravel-height-${m.id}-${i}`).value);
+
+      pileVolume += length * width * height;
+    }
+
+    const totalVolume = siloVolume + pileVolume;
+    const totalTons = totalVolume * m.density;
+
+    return `
+      <article class="material-card">
+        <h3>${m.name}</h3>
+        <p>儲槽體積：${siloVolume.toFixed(2)} m³</p>
+        <p>堆置場體積：${pileVolume.toFixed(2)} m³</p>
+        <p>總體積：${totalVolume.toFixed(2)} m³</p>
+        <p>比重：${m.density}</p>
+        <p><strong>總庫存：${totalTons.toFixed(2)} 噸</strong></p>
+      </article>
+    `;
+  }).join("");
+}
+function showGravel() {
+  document.getElementById("homePage").hidden = true;
+  document.getElementById("settingsPage").hidden = true;
+  document.getElementById("gravelPage").hidden = false;
+  document.querySelector(".topbar").hidden = true;
+
+  renderGravel();
+  window.scrollTo(0, 0);
+}
+
+function showHomeFromGravel() {
+  document.getElementById("gravelPage").hidden = true;
+  showHome();
+}
+
+document.getElementById("gravelPageButton").addEventListener("click", showGravel);
+document.getElementById("gravelBackButton").addEventListener("click", showHomeFromGravel);
+
 // 啟動
 renderMaterials();
 renderResults();
